@@ -1,0 +1,24 @@
+{
+  "name": "number-merge-master",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run build && npm test && npm run smoke"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "@types/node": "22.20.8",
+    "esbuild": "0.27.7",
+    "minigame-api-typings": "3.8.24",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
+  }
+}

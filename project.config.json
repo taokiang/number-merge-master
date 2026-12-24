@@ -1,0 +1,10 @@
+{
+  "projectname": "number-merge-master",
+  "compileType": "game",
+  "appid": "touristappid",
+  "setting": {
+    "es6": false,
+    "minified": false,
+    "urlCheck": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "background": "backgrounds/gradient.png",
+  "tray": "board/tray.png",
+  "empty": "board/empty.png",
+  "focus": "board/focus.png",
+  "score": "panels/score.png",
+  "star": "icons/star.png",
+  "trophy": "icons/trophy.png",
+  "1": "tiles/tile-01.png",
+  "2": "tiles/tile-02.png",
+  "3": "tiles/tile-03.png",
+  "4": "tiles/tile-04.png"
+}
