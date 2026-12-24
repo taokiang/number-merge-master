@@ -16,6 +16,8 @@
 - [实施计划与发布检查](docs/implementation-plan.md)
 - [技术方案与测试设计](docs/technical-design.md)
 - [UI 素材索引](docs/ui/assets.md)
+- [D1-05 验证记录（测试号通过）](docs/verification/d105.md)
+- [AppID 申请与接入清单](docs/appid-application.md)
 
 ## 本地开发
 
@@ -27,9 +29,10 @@ npm run verify
 ~~~
 
 - `npm run typecheck` 分别严格检查游戏和测试。
-- `npm run build` 先检查类型，再生成 dist/game.js、game.json、project.config.json。
+- `npm run build` 先检查类型，再生成 dist/game.js、game.json、project.config.json，最后打印 dist 本地包体统计（未压缩磁盘字节，不代表微信上传包大小）。
 - `npm test` 运行 Vitest。构建后执行 `npm run smoke` 在模拟微信环境检查产物。以上步骤均包含在 `npm run verify` 中。
+- `npm run simulate -- --seeds=1000 --out=docs/verification/d5-simulation.json` 运行随机/合成/规划三类机器人（另含禁用调序对照）批量模拟并写入结果。
 
-微信开发者工具选择导入 **dist/**。根目录 project.config.json 是模板，默认使用占位值 touristappid。使用正式项目时，构建前设置环境变量 `WECHAT_APPID` 为本项目的小游戏 AppID，重新构建即可。不要填写 AppSecret。直接修改 dist 内的生成文件会被下次构建覆盖。
+微信开发者工具选择导入 **dist/**。根目录 project.config.json 当前填写的是小游戏测试号 `wx5b594433109930e0`（D1-05 的工具预览与真机验证已用它完成）。正式上线前把该值替换为正式小游戏 AppID，或在构建前设置环境变量 `WECHAT_APPID` 覆盖；占位值 `touristappid` 会被工具判为 invalid appid，无法预览。不要填写 AppSecret。直接修改 dist 内的生成文件会被下次构建覆盖，开发者工具写回的配置字段也会被重新构建恢复。正式号申请与接入步骤见 [AppID 申请与接入清单](docs/appid-application.md)。
 
-当前展示可点选的教学初盘。运行 BOARD_PREVIEW=1 npm run verify 可在 work 下生成本地模拟预览。模拟测试不能代替微信开发者工具和真机验证。
+当前版本已实现首页、首次教学与重看、对局（拖动预览/连锁/补行/调序/危险警报/一次复活）、暂停、设置、结算、本地存档与音效触感。运行 BOARD_PREVIEW=1 npm run verify 可在 work 下生成本地模拟预览。模拟测试不能代替微信开发者工具和真机验证。

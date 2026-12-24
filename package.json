@@ -11,6 +11,7 @@
     "test": "vitest run",
     "build": "npm run typecheck && node scripts/build.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "simulate": "node scripts/simulate.mjs",
     "verify": "npm run build && npm test && npm run smoke"
   },
   "devDependencies": {

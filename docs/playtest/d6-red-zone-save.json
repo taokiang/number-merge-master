@@ -1,0 +1,92 @@
+{
+  "slot": "A",
+  "key": "nmm.save.A",
+  "snapshot": {
+    "formatVersion": 1,
+    "rulesVersion": "1.0.0",
+    "params": "8906cf8d",
+    "gameId": "g-practice-red-zone",
+    "seq": 1,
+    "savedAt": 1798000000000,
+    "restorePage": "game",
+    "tutorialProgress": 0,
+    "board": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "preview": [
+      3,
+      1,
+      1,
+      2,
+      4
+    ],
+    "random": {
+      "algorithm": "xorshift32-v1",
+      "state": 793817851
+    },
+    "seed": 20261224,
+    "score": 18,
+    "steps": 4,
+    "maxNumber": 3,
+    "maxChain": 1,
+    "count21": 0,
+    "reorderTokens": 0,
+    "rowsAdded": 0,
+    "failReason": null,
+    "rescueUsed": false,
+    "bestScore": 30,
+    "alarmActive": true,
+    "alarmRemainingMs": 12000,
+    "phase": "playing",
+    "checksum": "2ca4fc15"
+  },
+  "note": "红区练习盘：A 列自底向上 3,3,1,2,1,2,1，D7=1，警报剩 12 秒；正确清顶：D7→E7 触发 A 列 3+3 合成使列高变 6，顶行清空。"
+}

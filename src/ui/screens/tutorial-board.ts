@@ -1,5 +1,6 @@
 import { initialBoard, initialPreview } from '../../config/tutorial'
 import type { layout, Viewport } from '../components/board-layout'
+import { drawNineSlice } from '../components/nine-slice'
 
 export interface Picture {width: number; height: number}
 export interface BoardContext {
@@ -9,6 +10,8 @@ export interface BoardContext {
   textAlign: string
   textBaseline: string
   drawImage(image: Picture, x:number, y:number, w:number, h:number): void
+  drawImage(image: Picture, sx:number, sy:number, sw:number, sh:number,
+    dx:number, dy:number, dw:number, dh:number): void
   fillText(text:string, x:number, y:number):void
   strokeText(text:string, x:number, y:number):void
   strokeStyle: string
@@ -43,7 +46,9 @@ export function drawBoard(ctx: BoardContext, v: Viewport, board: ReturnType<type
   label('最高 0',cx+1.24*u,top+.53*u,.33)
   label('最大数字 4',cx,top+1.34*u,.29)
   ctx.globalAlpha = .64
-  center('tray',cx,top+5.4*u,5.67*u,8.06*u)
+  const trayW = 5.67 * u, trayH = 7.49 * u
+  // 底板按九宫格绘制：四角保持 tray.png 原比例，圆角大小对齐设计稿；上下 padding 约 0.29u，避免遮住上方标题与「下一行」。
+  drawNineSlice(ctx, images.get('tray')!, cx - trayW / 2, top + 5.4 * u - trayH / 2, trayW, trayH, 52, u * 0.3)
   ctx.globalAlpha = 1
   for (const [i,c] of cells.entries()) {
     const n = initialBoard[i]

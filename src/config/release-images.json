@@ -1,0 +1,167 @@
+{
+  "backgrounds/gradient.jpg": {
+    "from": "backgrounds/gradient.png",
+    "width": 780,
+    "format": "jpeg",
+    "quality": 82
+  },
+  "board/empty.png": {
+    "width": 128
+  },
+  "board/focus.png": {
+    "width": 140
+  },
+  "panels/score.png": {
+    "width": 720
+  },
+  "icons/star.png": {
+    "width": 72
+  },
+  "icons/trophy.png": {
+    "width": 72
+  },
+  "home/title.png": {
+    "width": 560
+  },
+  "home/merge.png": {
+    "width": 520
+  },
+  "buttons/primary.png": {
+    "width": 580
+  },
+  "buttons/secondary.png": {
+    "width": 460
+  },
+  "buttons/switch-on.png": {
+    "width": 140
+  },
+  "buttons/switch-off.png": {
+    "width": 140
+  },
+  "badges/pause.png": {
+    "width": 260
+  },
+  "badges/settings.png": {
+    "width": 260
+  },
+  "panels/label.png": {
+    "width": 460
+  },
+  "icons/gear.png": {
+    "width": 96
+  },
+  "icons/help.png": {
+    "width": 96
+  },
+  "icons/close.png": {
+    "width": 96
+  },
+  "icons/pause.png": {
+    "width": 96
+  },
+  "icons/sound.png": {
+    "width": 96
+  },
+  "icons/music.png": {
+    "width": 96
+  },
+  "icons/vibration.png": {
+    "width": 96
+  },
+  "icons/sparkle.png": {
+    "width": 96
+  },
+  "tiles/tile-01.png": {
+    "width": 128
+  },
+  "tiles/tile-02.png": {
+    "width": 128
+  },
+  "tiles/tile-03.png": {
+    "width": 128
+  },
+  "tiles/tile-04.png": {
+    "width": 128
+  },
+  "tiles/tile-05.png": {
+    "width": 128
+  },
+  "tiles/tile-06.png": {
+    "width": 128
+  },
+  "tiles/tile-07.png": {
+    "width": 128
+  },
+  "tiles/tile-08.png": {
+    "width": 128
+  },
+  "tiles/tile-09.png": {
+    "width": 128
+  },
+  "tiles/tile-10.png": {
+    "width": 128
+  },
+  "tiles/tile-11.png": {
+    "width": 128
+  },
+  "tiles/tile-12.png": {
+    "width": 128
+  },
+  "tiles/tile-13.png": {
+    "width": 128
+  },
+  "tiles/tile-14.png": {
+    "width": 128
+  },
+  "tiles/tile-15.png": {
+    "width": 128
+  },
+  "tiles/tile-16.png": {
+    "width": 128
+  },
+  "tiles/tile-17.png": {
+    "width": 128
+  },
+  "tiles/tile-18.png": {
+    "width": 128
+  },
+  "tiles/tile-19.png": {
+    "width": 128
+  },
+  "tiles/tile-20.png": {
+    "width": 128
+  },
+  "tiles/tile-21.png": {
+    "width": 128
+  },
+  "panels/tutorial.png": {
+    "width": 520
+  },
+  "board/alert.png": {
+    "width": 640
+  },
+  "board/danger.png": {
+    "width": 128
+  },
+  "icons/warning.png": {
+    "width": 96
+  },
+  "icons/hand.png": {
+    "width": 112
+  },
+  "icons/arrow.png": {
+    "width": 112
+  },
+  "icons/book.png": {
+    "width": 96
+  },
+  "icons/particles.png": {
+    "width": 128
+  },
+  "badges/revive.png": {
+    "width": 260
+  },
+  "badges/results.png": {
+    "width": 280
+  }
+}

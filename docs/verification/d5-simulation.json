@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-12-24T07:12:11.923Z",
+  "rulesVersion": "1.0.0",
+  "rngAlgorithm": "xorshift32-v1",
+  "seeds": 1000,
+  "baseSeed": 1,
+  "maxSteps": 300,
+  "thinkMs": 1000,
+  "bots": {
+    "random": {
+      "name": "random",
+      "seeds": 1000,
+      "completed": 1000,
+      "capped": 0,
+      "medianSteps": 33,
+      "medianCompletedSteps": 33,
+      "medianFirstRedZoneStep": 18,
+      "redZoneReached": 961,
+      "avgRowsAddedPer10": 3.91,
+      "avgMergeOpportunitiesPer10": 4.23,
+      "redZoneSampleRate": 0.26,
+      "failReasons": {
+        "timeout": 0,
+        "refill-blocked": 907,
+        "no-moves": 93,
+        "capped": 0,
+        "unfinished": 0
+      },
+      "avgScore": 185.04,
+      "medianScore": 178,
+      "avgMaxNumber": 6.62,
+      "maxNumberMax": 9,
+      "rescueRate": 1,
+      "reorderGainGames": 823,
+      "reorderUseRate": 0,
+      "sampleCount": 2907
+    },
+    "greedy": {
+      "name": "greedy",
+      "seeds": 1000,
+      "completed": 1000,
+      "capped": 0,
+      "medianSteps": 64,
+      "medianCompletedSteps": 64,
+      "medianFirstRedZoneStep": 28,
+      "redZoneReached": 911,
+      "avgRowsAddedPer10": 3.69,
+      "avgMergeOpportunitiesPer10": 2.27,
+      "redZoneSampleRate": 0.27,
+      "failReasons": {
+        "timeout": 1,
+        "refill-blocked": 590,
+        "no-moves": 409,
+        "capped": 0,
+        "unfinished": 0
+      },
+      "avgScore": 610.01,
+      "medianScore": 570.5,
+      "avgMaxNumber": 9.06,
+      "maxNumberMax": 13,
+      "rescueRate": 1,
+      "reorderGainGames": 949,
+      "reorderUseRate": 0,
+      "sampleCount": 5980
+    },
+    "planner": {
+      "name": "planner",
+      "seeds": 1000,
+      "completed": 1000,
+      "capped": 0,
+      "medianSteps": 108,
+      "medianCompletedSteps": 108,
+      "medianFirstRedZoneStep": 55,
+      "redZoneReached": 985,
+      "avgRowsAddedPer10": 3.21,
+      "avgMergeOpportunitiesPer10": 2.75,
+      "redZoneSampleRate": 0.167,
+      "failReasons": {
+        "timeout": 1,
+        "refill-blocked": 488,
+        "no-moves": 511,
+        "capped": 0,
+        "unfinished": 0
+      },
+      "avgScore": 1144.85,
+      "medianScore": 1123,
+      "avgMaxNumber": 11.44,
+      "maxNumberMax": 16,
+      "rescueRate": 1,
+      "reorderGainGames": 988,
+      "reorderUseRate": 1,
+      "sampleCount": 10456
+    },
+    "planner-no-reorder": {
+      "name": "planner-no-reorder",
+      "seeds": 1000,
+      "completed": 1000,
+      "capped": 0,
+      "medianSteps": 106.5,
+      "medianCompletedSteps": 106.5,
+      "medianFirstRedZoneStep": 50,
+      "redZoneReached": 985,
+      "avgRowsAddedPer10": 3.16,
+      "avgMergeOpportunitiesPer10": 2.75,
+      "redZoneSampleRate": 0.184,
+      "failReasons": {
+        "timeout": 1,
+        "refill-blocked": 531,
+        "no-moves": 468,
+        "capped": 0,
+        "unfinished": 0
+      },
+      "avgScore": 1075.66,
+      "medianScore": 1053,
+      "avgMaxNumber": 11.2,
+      "maxNumberMax": 16,
+      "rescueRate": 1,
+      "reorderGainGames": 988,
+      "reorderUseRate": 0,
+      "sampleCount": 10196
+    }
+  },
+  "comparison": {
+    "sameSeeds": true,
+    "plannerVsNoReorder": {
+      "medianStepsDelta": 1.5,
+      "avgScoreDelta": 69.19,
+      "rescueRateDelta": 0,
+      "failReasons": {
+        "planner": {
+          "timeout": 1,
+          "refill-blocked": 488,
+          "no-moves": 511,
+          "capped": 0,
+          "unfinished": 0
+        },
+        "noReorder": {
+          "timeout": 1,
+          "refill-blocked": 531,
+          "no-moves": 468,
+          "capped": 0,
+          "unfinished": 0
+        }
+      }
+    }
+  }
+}
