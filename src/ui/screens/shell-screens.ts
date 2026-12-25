@@ -335,18 +335,19 @@ export function drawSettingsScreen(ctx: GameContext, v: Viewport, images: Images
   drawButton(ctx, images, done.rect, done.label, 'primary', s)
 }
 
-const HELP_LINES = [
-  '拖到相邻同数格合成，数字加 1',
-  '两个 20 合成 21 后收走计分',
-  '横向移进空格，底部补一行',
-  '底部「下一行」是下一行预览',
-  '顶行被占后开始 20 秒警报',
-  '清空顶行解除警报',
-  '超时或补行受阻可救援一次',
-  '每局一次救援：清除最上两行',
-  '单步 3 连锁可得 1 次调序',
-  '调序可交换两个预览数字'
-]
+// 方块素材有效本体约占 208/224，绘制尺寸按本体反推。
+const TILE_DRAW = 224 / 208
+
+function roundRectFill(ctx: GameContext, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+  ctx.fill()
+}
 
 function helpLayout(v: Viewport) {
   const geo = panelGeometry(v)
@@ -360,16 +361,92 @@ export function helpButtons(v: Viewport): ShellButton[] {
   return [{ id: close.id, label: close.label, ...close.rect }]
 }
 
+// 玩法说明：上方两张图解卡（同数相叠 +1 / 没合成补一行），下方三条要点（21、警报救援、调序）。
 export function drawHelpScreen(ctx: GameContext, v: Viewport, images: Images) {
   drawCover(ctx, images, v, 'background')
   const { geo, close } = helpLayout(v)
   const { s, cx, top, w, h } = geo
-  panel(ctx, images, { x: cx - w / 2, y: top, w, h }, s)
+  const left = cx - w / 2
+  panel(ctx, images, { x: left, y: top, w, h }, s)
   text(ctx, '玩法说明', cx, top + 52 * s, 30 * s, '#1e3a7a', null)
-  const startY = top + 102 * s
-  const lineH = 31 * s
-  HELP_LINES.forEach((line, i) => {
-    text(ctx, line, cx, startY + i * lineH, Math.max(13, 16 * s), '#25407a', null)
-  })
+
+  const tile = (value: string, x: number, y: number, body: number) => {
+    const size = body * TILE_DRAW * s
+    ctx.drawImage(images.get(value)!, x - size / 2, y - size / 2, size, size)
+  }
+  const arrow = (x: number, y: number, width: number, deg: number) => {
+    const img = images.get('arrow')!
+    const height = width * img.height / img.width
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate((deg * Math.PI) / 180)
+    ctx.drawImage(img, -width / 2, -height / 2, width, height)
+    ctx.restore()
+  }
+  const caption = (value: string, x: number, y: number, size: number, fill: string, align: 'left' | 'center' = 'center') => {
+    ctx.font = 'bold ' + Math.round(size) + 'px "PingFang SC", "Microsoft YaHei", "Heiti TC", sans-serif'
+    ctx.textAlign = align
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = fill
+    ctx.fillText(value, x, y)
+  }
+
+  const pad = 20 * s
+  const cardGap = 10 * s
+  const cardW = (w - pad * 2 - cardGap) / 2
+  const cardH = 104 * s
+  const cardY = top + 86 * s
+  const cardA = left + pad
+  const cardB = cardA + cardW + cardGap
+  ctx.fillStyle = '#eaf1ff'
+  roundRectFill(ctx, cardA, cardY, cardW, cardH, 14 * s)
+  roundRectFill(ctx, cardB, cardY, cardW, cardH, 14 * s)
+
+  const stripY = cardY + 38 * s
+  const line1 = cardY + 74 * s
+  const line2 = cardY + 91 * s
+
+  // 卡 A：1 + 1 → 2
+  const ax = cardA + cardW / 2
+  tile('1', ax - 42 * s, stripY, 27)
+  tile('1', ax - 10 * s, stripY, 27)
+  arrow(ax + 16 * s, stripY, 20 * s, 0)
+  tile('2', ax + 42 * s, stripY, 27)
+  caption('拖到相邻的相同数字', ax, line1, 13 * s, '#1e3a7a')
+  caption('合成，数字 +1', ax, line2, 12 * s, '#54689a')
+
+  // 卡 B：下一行 ↑ 2 1 3
+  const bx = cardB + cardW / 2
+  caption('下一行', bx, cardY + 14 * s, 10.5 * s, '#54689a')
+  arrow(bx - 38 * s, stripY, 17 * s, -90)
+  tile('2', bx - 20 * s, stripY, 23)
+  tile('1', bx + 8 * s, stripY, 23)
+  tile('3', bx + 36 * s, stripY, 23)
+  caption('挪进空格没合成', bx, line1, 13 * s, '#1e3a7a')
+  caption('底部补一行上来', bx, line2, 12 * s, '#54689a')
+
+  // 三条要点
+  const iconX = left + pad + 13 * s
+  const textX = left + pad + 36 * s
+  const warning = images.get('warning')!
+  const warningW = 26 * s
+  const warningH = warningW * warning.height / warning.width
+
+  let y = top + 208 * s
+  tile('21', iconX, y + 11 * s, 24)
+  caption('两个 20 合成 21，自动收走得分', textX, y + 11 * s, 15 * s, '#1e3a7a', 'left')
+  caption('数字越大、连合越多，得分越高', textX, y + 32 * s, 12.5 * s, '#54689a', 'left')
+
+  y += 54 * s
+  ctx.drawImage(warning, iconX - warningW / 2, y + 11 * s - warningH / 2, warningW, warningH)
+  caption('顶行被占，20 秒内要清空', textX, y + 11 * s, 15 * s, '#1e3a7a', 'left')
+  caption('清空顶行即解除；超时或补不上行', textX, y + 32 * s, 12.5 * s, '#54689a', 'left')
+  caption('每局可救援 1 次，清掉最上面两行', textX, y + 50 * s, 12.5 * s, '#54689a', 'left')
+
+  y += 72 * s
+  tile('3', iconX, y + 11 * s, 24)
+  caption('单步连合 3 次，得 1 次调序', textX, y + 11 * s, 15 * s, '#1e3a7a', 'left')
+  caption('「调序」可交换「下一行」里两个数字', textX, y + 32 * s, 12.5 * s, '#54689a', 'left')
+
   drawButton(ctx, images, close.rect, close.label, 'primary', s)
 }

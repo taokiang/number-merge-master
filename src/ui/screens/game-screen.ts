@@ -29,6 +29,11 @@ export interface GameContext {
   translate(x: number, y: number): void
   scale(x: number, y: number): void
   rotate(angle: number): void
+  beginPath(): void
+  moveTo(x: number, y: number): void
+  arcTo(x1: number, y1: number, x2: number, y2: number, radius: number): void
+  closePath(): void
+  fill(): void
 }
 
 export interface DragView {
